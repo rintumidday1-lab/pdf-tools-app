@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free PDF Tools – Merge, Split PDFs Online</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Free online PDF tools. Merge multiple PDFs, split a PDF by page range, or compress your PDF – all in your browser, no upload required." />
+  <meta name="keywords" content="merge pdf, split pdf, compress pdf, free pdf tools, online pdf editor" />
+  <meta name="author" content="Rintu Midday" />
+  <meta property="og:title" content="Free PDF Tools – Merge, Split PDFs Online" />
+  <meta property="og:description" content="Merge, split, and compress PDFs entirely in your browser. No signup, no server upload." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- PDF-lib (manipulation) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <!-- PDF.js (preview) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="logo" onclick="showHome()">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">PDF<span class="logo-accent">Kit</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" onclick="showTool('merge')">Merge</a>
+        <a href="#" onclick="showTool('split')">Split</a>
+        <a href="#" onclick="showTool('compress')">Compress</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HOME PAGE ===== -->
+  <main id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-grid"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">100% Free · No Signup · Works Offline</div>
+        <h1 class="hero-title">
+          Every PDF tool<br/>
+          <span class="hero-accent">you actually need</span>
+        </h1>
+        <p class="hero-sub">Merge, split, and compress PDFs entirely in your browser.<br/>Your files never leave your device.</p>
+        <a href="#tools" class="btn btn-primary hero-cta">Explore Tools ↓</a>
+      </div>
+    </section>
+
+    <!-- Tool Cards -->
+    <section class="tools-section" id="tools">
+      <div class="container">
+        <h2 class="section-title">Pick a Tool</h2>
+        <div class="tools-grid">
+
+          <div class="tool-card" onclick="showTool('merge')">
+            <div class="tool-card-icon merge-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="6" width="16" height="20" rx="2" fill="currentColor" opacity=".3"/>
+                <rect x="28" y="6" width="16" height="20" rx="2" fill="currentColor" opacity=".6"/>
+                <path d="M12 30 L24 42 L36 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="24" y1="26" x2="24" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="tool-card-title">Merge PDF</h3>
+            <p class="tool-card-desc">Combine multiple PDF files into a single document. Reorder pages exactly how you want.</p>
+            <span class="tool-card-cta">Start Merging →</span>
+          </div>
+
+          <div class="tool-card" onclick="showTool('split')">
+            <div class="tool-card-icon split-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="4" width="24" height="32" rx="2" fill="currentColor" opacity=".4"/>
+                <path d="M8 24 L20 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M40 24 L28 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="24" y1="20" x2="24" y2="40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 2"/>
+              </svg>
+            </div>
+            <h3 class="tool-card-title">Split PDF</h3>
+            <p class="tool-card-desc">Extract specific pages or split by range. Get exactly the pages you need.</p>
+            <span class="tool-card-cta">Start Splitting →</span>
+          </div>
+
+          <div class="tool-card" onclick="showTool('compress')">
+            <div class="tool-card-icon compress-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="4" width="32" height="40" rx="2" fill="currentColor" opacity=".3"/>
+                <path d="M16 20 L24 12 L32 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 28 L24 36 L32 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="24" y1="12" x2="24" y2="36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="tool-card-title">Compress PDF</h3>
+            <p class="tool-card-desc">Reduce file size while keeping quality. Perfect for email and sharing.</p>
+            <span class="tool-card-cta">Start Compressing →</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Features strip -->
+    <section class="features-strip">
+      <div class="container features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <span class="feature-text"><strong>Private by design</strong> — files stay on your device</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <span class="feature-text"><strong>Lightning fast</strong> — no server round-trips</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💸</span>
+          <span class="feature-text"><strong>Always free</strong> — no limits, no watermarks</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MERGE TOOL ===== -->
+  <main id="page-merge" class="page tool-page">
+    <div class="container tool-container">
+      <button class="back-btn" onclick="showHome()">← Back to Tools</button>
+      <div class="tool-header merge-header">
+        <h2>Merge PDFs</h2>
+        <p>Upload multiple PDFs, arrange them, and download as one file.</p>
+      </div>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="merge-drop-zone">
+        <input type="file" id="merge-input" accept="application/pdf" multiple hidden />
+        <div class="drop-zone-inner">
+          <div class="drop-icon">📄</div>
+          <p class="drop-title">Drop PDFs here</p>
+          <p class="drop-sub">or click to browse</p>
+          <button class="btn btn-outline" onclick="document.getElementById('merge-input').click()">Choose Files</button>
+        </div>
+      </div>
+
+      <!-- File list -->
+      <div id="merge-file-list" class="file-list hidden"></div>
+
+      <!-- Actions -->
+      <div id="merge-actions" class="tool-actions hidden">
+        <button class="btn btn-ghost" onclick="clearMerge()">✕ Clear All</button>
+        <button class="btn btn-primary" id="merge-btn" onclick="mergePDFs()">
+          <span class="btn-text">Merge &amp; Download</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div id="merge-progress" class="progress-wrap hidden">
+        <div class="progress-bar"><div class="progress-fill" id="merge-progress-fill"></div></div>
+        <p class="progress-label" id="merge-progress-label">Processing…</p>
+      </div>
+
+      <!-- Result -->
+      <div id="merge-result" class="result-box hidden"></div>
+    </div>
+  </main>
+
+  <!-- ===== SPLIT TOOL ===== -->
+  <main id="page-split" class="page tool-page">
+    <div class="container tool-container">
+      <button class="back-btn" onclick="showHome()">← Back to Tools</button>
+      <div class="tool-header split-header">
+        <h2>Split PDF</h2>
+        <p>Upload a PDF and extract the pages you need.</p>
+      </div>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="split-drop-zone">
+        <input type="file" id="split-input" accept="application/pdf" hidden />
+        <div class="drop-zone-inner">
+          <div class="drop-icon">✂️</div>
+          <p class="drop-title">Drop a PDF here</p>
+          <p class="drop-sub">or click to browse (single file)</p>
+          <button class="btn btn-outline" onclick="document.getElementById('split-input').click()">Choose File</button>
+        </div>
+      </div>
+
+      <!-- File info -->
+      <div id="split-file-info" class="file-info-box hidden"></div>
+
+      <!-- Options -->
+      <div id="split-options" class="split-options hidden">
+        <div class="option-tabs">
+          <button class="option-tab active" id="tab-range" onclick="switchSplitTab('range')">Page Range</button>
+          <button class="option-tab" id="tab-extract" onclick="switchSplitTab('extract')">Extract Pages</button>
+          <button class="option-tab" id="tab-every" onclick="switchSplitTab('every')">Split Every Page</button>
+        </div>
+
+        <!-- Range panel -->
+        <div id="panel-range" class="option-panel active">
+          <label class="field-label">From page</label>
+          <input type="number" id="range-from" class="field-input" min="1" value="1" />
+          <label class="field-label">To page</label>
+          <input type="number" id="range-to" class="field-input" min="1" value="1" />
+          <p class="field-hint">Extracts pages from → to (inclusive) into a single PDF.</p>
+        </div>
+
+        <!-- Extract panel -->
+        <div id="panel-extract" class="option-panel hidden">
+          <label class="field-label">Page numbers (comma-separated)</label>
+          <input type="text" id="extract-pages" class="field-input" placeholder="e.g. 1, 3, 5-7" />
+          <p class="field-hint">Supports individual pages (1, 3) and ranges (5-7).</p>
+        </div>
+
+        <!-- Every page panel -->
+        <div id="panel-every" class="option-panel hidden">
+          <p class="field-hint every-hint">Each page of the PDF will be downloaded as a separate file. Files will download one by one.</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div id="split-actions" class="tool-actions hidden">
+        <button class="btn btn-ghost" onclick="clearSplit()">✕ Clear</button>
+        <button class="btn btn-primary" id="split-btn" onclick="splitPDF()">
+          <span class="btn-text">Split &amp; Download</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div id="split-progress" class="progress-wrap hidden">
+        <div class="progress-bar"><div class="progress-fill" id="split-progress-fill"></div></div>
+        <p class="progress-label" id="split-progress-label">Processing…</p>
+      </div>
+
+      <!-- Result -->
+      <div id="split-result" class="result-box hidden"></div>
+    </div>
+  </main>
+
+  <!-- ===== COMPRESS TOOL ===== -->
+  <main id="page-compress" class="page tool-page">
+    <div class="container tool-container">
+      <button class="back-btn" onclick="showHome()">← Back to Tools</button>
+      <div class="tool-header compress-header">
+        <h2>Compress PDF</h2>
+        <p>Reduce your PDF file size for easier sharing.</p>
+      </div>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="compress-drop-zone">
+        <input type="file" id="compress-input" accept="application/pdf" hidden />
+        <div class="drop-zone-inner">
+          <div class="drop-icon">🗜️</div>
+          <p class="drop-title">Drop a PDF here</p>
+          <p class="drop-sub">or click to browse</p>
+          <button class="btn btn-outline" onclick="document.getElementById('compress-input').click()">Choose File</button>
+        </div>
+      </div>
+
+      <!-- File info -->
+      <div id="compress-file-info" class="file-info-box hidden"></div>
+
+      <!-- Level selector -->
+      <div id="compress-options" class="compress-options hidden">
+        <p class="field-label">Compression Level</p>
+        <div class="level-cards">
+          <label class="level-card">
+            <input type="radio" name="compress-level" value="low" />
+            <div class="level-card-inner">
+              <span class="level-name">Low</span>
+              <span class="level-desc">Best quality, smaller reduction</span>
+            </div>
+          </label>
+          <label class="level-card selected">
+            <input type="radio" name="compress-level" value="medium" checked />
+            <div class="level-card-inner">
+              <span class="level-name">Medium ✓</span>
+              <span class="level-desc">Balanced quality &amp; size</span>
+            </div>
+          </label>
+          <label class="level-card">
+            <input type="radio" name="compress-level" value="high" />
+            <div class="level-card-inner">
+              <span class="level-name">High</span>
+              <span class="level-desc">Maximum reduction</span>
+            </div>
+          </label>
+        </div>
+        <p class="field-hint">Note: Browser-based compression removes redundant metadata and optimises the PDF structure. For image-heavy PDFs, results may vary.</p>
+      </div>
+
+      <!-- Actions -->
+      <div id="compress-actions" class="tool-actions hidden">
+        <button class="btn btn-ghost" onclick="clearCompress()">✕ Clear</button>
+        <button class="btn btn-primary" id="compress-btn" onclick="compressPDF()">
+          <span class="btn-text">Compress &amp; Download</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div id="compress-progress" class="progress-wrap hidden">
+        <div class="progress-bar"><div class="progress-fill" id="compress-progress-fill"></div></div>
+        <p class="progress-label" id="compress-progress-label">Processing…</p>
+      </div>
+
+      <!-- Result -->
+      <div id="compress-result" class="result-box hidden"></div>
+    </div>
+  </main>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">⬡ PDFKit</span>
+      <span class="footer-credit">Prepared by <strong>Rintu Midday</strong></span>
+      <span class="footer-note">All processing happens locally in your browser.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
